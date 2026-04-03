@@ -36,6 +36,9 @@ public final class Capabilities {
     public static final class Robot {
         public static final EntityCapability<li.cil.oc2.api.capabilities.Robot, @Nullable Void> ENTITY = EntityCapability.createVoid(ResourceLocation.fromNamespaceAndPath(API.MOD_ID, "robot"), li.cil.oc2.api.capabilities.Robot.class);
     }
+    public static final class TabletData {
+        public static final ItemCapability<li.cil.oc2.api.capabilities.TabletData, @Nullable Void> LEVEL = ItemCapability.createVoid(ResourceLocation.fromNamespaceAndPath(API.MOD_ID, "tablet_data"), li.cil.oc2.api.capabilities.TabletData.class);
+    }
 
     // Re-export Neoforge's capabilities to save everyone else from the conflicting class names
     public static final class EnergyStorage {

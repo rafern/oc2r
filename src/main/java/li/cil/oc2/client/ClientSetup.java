@@ -26,6 +26,10 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import li.cil.oc2.common.item.Items;
+import li.cil.oc2.common.item.TabletItem;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 @SuppressWarnings("unused")
@@ -47,6 +51,11 @@ public final class ClientSetup {
         event.enqueueWork(() -> {
             CustomItemModelProperties.initialize();
             CustomItemColors.initialize();
+
+            ItemProperties.register(Items.TABLET.get(), ResourceLocation.fromNamespaceAndPath(API.MOD_ID, TabletItem.TABLET_ON_TAG_NAME), (stack, level, living, id) -> {
+                if (stack.getTag() == null) return 0.0F;
+                return stack.getTag().getBoolean(TabletItem.TABLET_ON_TAG_NAME) ? 1.0F : 0.0F;
+            });
         });
     }
 

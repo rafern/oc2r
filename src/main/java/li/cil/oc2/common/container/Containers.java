@@ -25,6 +25,8 @@ public final class Containers {
     public static final DeferredHolder<MenuType<?>, MenuType<MonitorDisplayContainer>> MONITOR = CONTAINERS.register("monitor", () -> IMenuTypeExtension.create(MonitorDisplayContainer::createClient));
     public static final DeferredHolder<MenuType<?>, MenuType<RobotInventoryContainer>> ROBOT = CONTAINERS.register("robot", () -> IMenuTypeExtension.create(RobotInventoryContainer::createClient));
     public static final DeferredHolder<MenuType<?>, MenuType<RobotTerminalContainer>> ROBOT_TERMINAL = CONTAINERS.register("robot_terminal", () -> IMenuTypeExtension.create(RobotTerminalContainer::createClient));
+    public static final DeferredHolder<MenuType<?>, MenuType<TabletInventoryContainer>> TABLET = CONTAINERS.register("tablet", () -> IMenuTypeExtension.create(TabletInventoryContainer::createClient));
+    public static final DeferredHolder<MenuType<?>, MenuType<TabletTerminalContainer>> TABLET_TERMINAL = CONTAINERS.register("tablet_terminal", () -> IMenuTypeExtension.create(TabletTerminalContainer::createClient));
     public static final DeferredHolder<MenuType<?>, MenuType<NetworkTunnelContainer>> NETWORK_TUNNEL = CONTAINERS.register("network_tunnel", () -> IMenuTypeExtension.create(NetworkTunnelContainer::createClient));
 
     ///////////////////////////////////////////////////////////////////
@@ -40,6 +42,8 @@ public final class Containers {
         event.register(MONITOR.get(), MonitorDisplayScreen::new);
         event.register(ROBOT.get(), RobotContainerScreen::new);
         event.register(ROBOT_TERMINAL.get(), RobotTerminalScreen::new);
+        event.register(TABLET.get(), TabletContainerScreen::new);
+        event.register(TABLET_TERMINAL.get(), TabletTerminalScreen::new);
         event.register(NETWORK_TUNNEL.get(), NetworkTunnelScreen::new);
     }
 }

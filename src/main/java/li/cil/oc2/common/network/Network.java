@@ -60,6 +60,19 @@ public final class Network {
 
         registrar.playBidirectional(BusInterfaceNameMessage.TYPE, BusInterfaceNameMessage.STREAM_CODEC, new DirectionalPayloadHandler<>(BusInterfaceNameMessage::handleClientMessage, BusInterfaceNameMessage::handleServerMessage));
 
+        registrar.playToClient(TabletTerminalOutputMessage.TYPE, TabletTerminalOutputMessage.STREAM_CODEC, TabletTerminalOutputMessage::handleMessage);
+        registrar.playToServer(TabletTerminalInputMessage.TYPE, TabletTerminalInputMessage.STREAM_CODEC, TabletTerminalInputMessage::handleMessage);
+        registrar.playToClient(TabletRunStateMessage.TYPE, TabletRunStateMessage.STREAM_CODEC, TabletRunStateMessage::handleMessage);
+        registrar.playToClient(TabletBusStateMessage.TYPE, TabletBusStateMessage.STREAM_CODEC, TabletBusStateMessage::handleMessage);
+        registrar.playToClient(TabletBootErrorMessage.TYPE, TabletBootErrorMessage.STREAM_CODEC, TabletBootErrorMessage::handleMessage);
+        registrar.playToServer(TabletPowerMessage.TYPE, TabletPowerMessage.STREAM_CODEC, TabletPowerMessage::handleMessage);
+        registrar.playToClient(TabletItemsMessage.TYPE, TabletItemsMessage.STREAM_CODEC, TabletItemsMessage::handleMessage);
+        registrar.playToClient(TabletEnergyMessage.TYPE, TabletEnergyMessage.STREAM_CODEC, TabletEnergyMessage::handleMessage);
+        registrar.playToClient(TabletClientUpdateMessage.TYPE, TabletClientUpdateMessage.STREAM_CODEC, TabletClientUpdateMessage::handleMessage);
+        registrar.playToServer(TabletRemovalMessage.TYPE, TabletRemovalMessage.STREAM_CODEC, TabletRemovalMessage::handleMessage);
+        registrar.playToServer(OpenTabletInventoryMessage.TYPE, OpenTabletInventoryMessage.STREAM_CODEC, OpenTabletInventoryMessage::handleMessage);
+        registrar.playToServer(OpenTabletTerminalMessage.TYPE, OpenTabletTerminalMessage.STREAM_CODEC, OpenTabletTerminalMessage::handleMessage);
+
         registrar.playToClient(ExportedFileMessage.TYPE, ExportedFileMessage.STREAM_CODEC, ExportedFileMessage::handleMessage);
         registrar.playToClient(RequestImportedFileMessage.TYPE, RequestImportedFileMessage.STREAM_CODEC, RequestImportedFileMessage::handleMessage);
         registrar.playToServer(ImportedFileMessage.TYPE, ImportedFileMessage.STREAM_CODEC, ImportedFileMessage::handleMessage);

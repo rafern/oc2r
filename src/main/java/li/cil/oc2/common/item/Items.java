@@ -108,6 +108,8 @@ public final class Items {
     public static final DeferredItem<Item> RAW_SILICON_WAFER = register("raw_silicon_wafer", ModItem::new);
     public static final DeferredItem<Item> CIRCUIT_BOARD = register("circuit_board", ModItem::new);
 
+    public static final DeferredItem<Item> TABLET = register("tablet", TabletItem::new);
+
     ///////////////////////////////////////////////////////////////////
 
     public static void initialize(IEventBus modBus) {
